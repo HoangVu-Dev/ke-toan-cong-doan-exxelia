@@ -4,6 +4,7 @@
 <base target="_top">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <meta charset="utf-8">
 <style>
   :root{--pri:#1f4e79;--pri2:#2e75b6;--bg:#f3f6fa;--line:#d9e1ea;--thu:#1e7b34;--chi:#b42318;--mut:#667085}
@@ -136,8 +137,23 @@
   .xc-foot .xbDong{background:#1f4e79;color:#fff;font-weight:700;min-width:110px;box-shadow:0 2px 6px rgba(31,78,121,.35)}
   .xc-foot .xbDong:hover{background:#163a5c;filter:none}
   #phaoHoa{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  #mChao .chao-the{position:relative;z-index:1;animation:chaoVao .45s cubic-bezier(.2,1.3,.4,1)}
-  #mChao .chao-ic{display:inline-block;animation:vayTay 1.2s ease-in-out .3s 2;transform-origin:70% 70%}
+  #mChao .chao-the{position:relative;z-index:1;width:min(440px,94vw);padding:0;overflow:hidden;border-radius:18px;box-shadow:0 24px 60px rgba(16,24,40,.35);animation:chaoVao .5s cubic-bezier(.2,1.3,.4,1)}
+  .chao-dau{position:relative;padding:26px 20px 22px;color:#fff;background:linear-gradient(135deg,#1f4e79 0%,#2e75b6 45%,#7c3aed 100%);overflow:hidden}
+  .chao-dau::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-100%);animation:chaoAnh 2.6s ease-in-out .5s 2}
+  .chao-vong{width:84px;height:84px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.18);border:3px solid rgba(255,215,90,.9);box-shadow:0 0 0 6px rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.2)}
+  #mChao .chao-ic{font-size:44px;margin:0;display:inline-block;animation:vayTay 1.2s ease-in-out .35s 2;transform-origin:70% 70%}
+  .chao-tieu{font-size:21px;font-weight:800;letter-spacing:.2px;text-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .chao-buoi{font-size:14px;opacity:.9;margin-top:3px}
+  .chao-sao{position:absolute;color:#ffd75a;font-size:18px;animation:chaoNhay 1.6s ease-in-out infinite}
+  .chao-sao.s1{left:22px;top:18px}.chao-sao.s2{right:30px;top:26px;font-size:14px;animation-delay:.4s}.chao-sao.s3{right:58px;bottom:16px;font-size:12px;animation-delay:.8s}.chao-sao.s4{left:50px;bottom:22px;font-size:13px;animation-delay:1.2s}
+  .chao-than{padding:18px 22px 22px;background:linear-gradient(180deg,#fffaf0,#fff)}
+  #mChao .chao-cd{display:inline-block;margin:0 0 8px;padding:4px 16px;border-radius:20px;font-weight:800;font-size:14px;color:#7a4a00;background:linear-gradient(135deg,#ffe58f,#ffc53d);box-shadow:0 2px 6px rgba(250,173,20,.35)}
+  .chao-ten{font-size:23px;font-weight:800;color:#1d2939;background:linear-gradient(90deg,#1f4e79,#7c3aed);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .chao-ngay{font-size:13.5px;color:#667085;margin-top:4px}
+  .chao-nut{margin-top:16px;border:0;border-radius:24px;padding:11px 28px;font-size:15.5px;font-weight:700;color:#fff;cursor:pointer;background:linear-gradient(135deg,#2e75b6,#7c3aed);box-shadow:0 6px 16px rgba(124,58,237,.35);transition:transform .15s,box-shadow .15s,filter .15s}
+  .chao-nut:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 10px 22px rgba(124,58,237,.45)}
+  @keyframes chaoAnh{to{transform:translateX(100%)}}
+  @keyframes chaoNhay{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
   @keyframes chaoVao{from{transform:scale(.7) translateY(20px);opacity:0}to{transform:none;opacity:1}}
   @keyframes vayTay{0%,100%{transform:rotate(0)}20%{transform:rotate(18deg)}40%{transform:rotate(-10deg)}60%{transform:rotate(14deg)}80%{transform:rotate(-6deg)}}
   .xc-head.m-blue{background:linear-gradient(135deg,#2e75b6,#5b9bd5)}
@@ -828,12 +844,19 @@
 <!-- ============ CHÀO MỪNG ============ -->
 <div class="modal-bg" id="mChao" style="z-index:250">
   <canvas id="phaoHoa"></canvas>
-  <div class="modal chao-the" style="width:min(460px,94vw)">
-    <div class="chao-ic">👋</div>
-    <h2 style="margin:0">Chào mừng</h2>
-    <div class="chao-cd" id="chaoCd"></div>
-    <div style="font-size:20px;font-weight:700;color:#1d2939" id="chaoTen"></div>
-    <div style="margin-top:14px"><button class="btn" style="min-width:140px" onclick="dongChao()">Bắt đầu</button></div>
+  <div class="modal chao-the">
+    <div class="chao-dau">
+      <span class="chao-sao s1">✦</span><span class="chao-sao s2">✧</span><span class="chao-sao s3">✦</span><span class="chao-sao s4">✧</span>
+      <div class="chao-vong"><span class="chao-ic">👋</span></div>
+      <div class="chao-tieu">Chào mừng bạn trở lại</div>
+      <div class="chao-buoi" id="chaoBuoi"></div>
+    </div>
+    <div class="chao-than">
+      <div class="chao-cd" id="chaoCd"></div>
+      <div class="chao-ten" id="chaoTen"></div>
+      <div class="chao-ngay" id="chaoNgay"></div>
+      <button class="chao-nut" onclick="dongChao()">✨ Bắt đầu làm việc</button>
+    </div>
   </div>
 </div>
 
@@ -1160,57 +1183,95 @@ function vaoAppHeader(){
 function chaoMung(u){
   const cd = u.tenCD || (u.role === 'ADMIN' ? 'Quản trị viên' : 'Thành viên');
   $('chaoCd').textContent = cd; $('chaoTen').textContent = u.ten || '';
+  const n = new Date(), g = n.getHours();
+  $('chaoBuoi').textContent = g < 11 ? 'Chúc bạn buổi sáng tốt lành ☀️' : g < 13 ? 'Chúc bạn buổi trưa vui vẻ 🌤' : g < 18 ? 'Chúc bạn buổi chiều làm việc hiệu quả 🌇' : 'Chúc bạn buổi tối an lành 🌙';
+  $('chaoNgay').textContent = ['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'][n.getDay()] + ', ngày ' + n.getDate() + ' tháng ' + (n.getMonth() + 1) + ' năm ' + n.getFullYear();
   show('mChao'); banPhaoHoa();
 }
 function dongChao(){ hide('mChao'); dungPhaoHoa(); }
 /* ===== Pháo hoa ở trang chào mừng (canvas, không cần thư viện) ===== */
 let PH = null;
+/* Pháo hoa kiểu bắn tung tóe từ nhiều điểm (canvas-confetti, giống trang Luyện thi DELF);
+   nếu thư viện chưa tải được thì dùng hiệu ứng kim tuyến tự vẽ bên dưới. */
 function banPhaoHoa(){
+  dungPhaoHoa();
+  try { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
+  if (typeof confetti !== 'function') return banKimTuyen();
+  const cv = $('phaoHoa');
+  const ban = window.__banPH || (window.__banPH = confetti.create(cv, { resize: true, useWorker: false }));
+  const THOI_GIAN = 4500, het = Date.now() + THOI_GIAN, mac = { startVelocity: 30, spread: 360, ticks: 70, zIndex: 0, gravity: 0.9, scalar: 1.05 };
+  const r = (a, b) => Math.random() * (b - a) + a;
+  ban({ particleCount: 120, spread: 100, startVelocity: 45, origin: { x: 0.5, y: 0.65 } });     // phát mở màn ở giữa
+  const iv = setInterval(() => {
+    const con = het - Date.now();
+    if (con <= 0) { clearInterval(iv); return; }
+    const n = 50 * (con / THOI_GIAN);
+    ban(Object.assign({}, mac, { particleCount: n, origin: { x: r(0.1, 0.3), y: Math.random() - 0.2 } }));
+    ban(Object.assign({}, mac, { particleCount: n, origin: { x: r(0.7, 0.9), y: Math.random() - 0.2 } }));
+  }, 250);
+  PH = { iv, ban, tat: setTimeout(() => dungPhaoHoa(), THOI_GIAN + 3500) };
+}
+function banKimTuyen(){
   dungPhaoHoa();
   try { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
   const cv = $('phaoHoa'), cx = cv.getContext('2d'); if (!cx) return;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const coGian = () => { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
   coGian(); addEventListener('resize', coGian);
-  const MAU = ['#ff4d4f','#ffc53d','#73d13d','#40a9ff','#9254de','#ff85c0','#ffd666','#5cdbd3','#ffffff'];
-  const ten = [], hat = [], batDauLuc = performance.now(), THOI_GIAN = 4200, W = () => innerWidth, H = () => innerHeight;
-  let lanBan = 0;
-  const ban = () => {
-    const x = W() * (0.15 + Math.random() * 0.7), dinh = H() * (0.12 + Math.random() * 0.33);
-    ten.push({ x, y: H() + 10, vy: -Math.sqrt(2 * 0.12 * (H() - dinh)), mau: MAU[Math.floor(Math.random() * MAU.length)], vet: [] });
+  // màu kim tuyến: vàng, bạc, vàng hồng + vài màu ánh kim
+  const MAU = [[255,201,51],[255,224,102],[230,230,240],[200,205,215],[247,170,150],[255,120,170],[120,200,255],[170,130,255],[110,230,190]];
+  const W = () => innerWidth, H = () => innerHeight, hat = [], t0 = performance.now(), THOI_GIAN = 3200;
+  const tao = (x, y, goc, toc) => {
+    const kieu = Math.random(), m = MAU[Math.floor(Math.random() * MAU.length)];
+    hat.push({ x, y, vx: Math.cos(goc) * toc, vy: Math.sin(goc) * toc, m,
+      dai: kieu < 0.55 ? 10 + Math.random() * 12 : 6 + Math.random() * 4,      // sợi kim tuyến dài hoặc mảnh vuông
+      rong: kieu < 0.55 ? 2.2 + Math.random() * 1.6 : 5 + Math.random() * 3,
+      sao: kieu > 0.9, xoay: Math.random() * 6.28, vxoay: (Math.random() - .5) * 0.3,
+      lat: Math.random() * 6.28, vlat: 0.08 + Math.random() * 0.12, dua: Math.random() * 6.28, song: 1 });
   };
-  const no = (x, y, mau) => {
-    const n = 70 + Math.floor(Math.random() * 40), kieu = Math.random();
-    for (let i = 0; i < n; i++) {
-      const g = (Math.PI * 2 * i) / n, v = kieu < 0.35 ? 3.2 + Math.random() * 0.6 : 1 + Math.random() * 3.6;
-      hat.push({ x, y, vx: Math.cos(g) * v, vy: Math.sin(g) * v, song: 1, giam: 0.011 + Math.random() * 0.012,
-        mau: Math.random() < 0.25 ? MAU[Math.floor(Math.random() * MAU.length)] : mau, r: 1.6 + Math.random() * 1.4 });
-    }
+  const phao = (benTrai) => {             // ống bắn ở hai góc dưới
+    const x = benTrai ? -10 : W() + 10, y = H() * 0.85;
+    for (let i = 0; i < 70; i++) { const g = (benTrai ? -Math.PI / 3 : -Math.PI * 2 / 3) + (Math.random() - .5) * 0.7; tao(x, y, g, 9 + Math.random() * 9); }
   };
+  phao(true); phao(false);
+  let lanMua = 0, lanPhao = 1;
   const ve = t => {
-    const da = t - batDauLuc;
-    if (da < THOI_GIAN && (da > lanBan * 380)) { ban(); if (Math.random() < 0.45) ban(); lanBan++; }
-    cx.globalCompositeOperation = 'destination-out'; cx.fillStyle = 'rgba(0,0,0,0.22)'; cx.fillRect(0, 0, W(), H());
-    cx.globalCompositeOperation = 'lighter';
-    for (let i = ten.length - 1; i >= 0; i--) {
-      const r = ten[i]; r.vet.push([r.x, r.y]); if (r.vet.length > 6) r.vet.shift();
-      r.y += r.vy; r.vy += 0.12; r.x += Math.sin(r.y / 30) * 0.3;
-      cx.strokeStyle = r.mau; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(r.vet[0][0], r.vet[0][1]); cx.lineTo(r.x, r.y); cx.stroke();
-      if (r.vy >= -0.5) { no(r.x, r.y, r.mau); ten.splice(i, 1); }
-    }
+    const da = t - t0;
+    if (da < THOI_GIAN && da > lanMua * 60) { for (let i = 0; i < 5; i++) tao(Math.random() * W(), -15, Math.PI / 2, 1 + Math.random() * 2); lanMua++; }   // mưa kim tuyến từ trên
+    if (lanPhao < 3 && da > lanPhao * 900) { phao(lanPhao % 2 === 1); phao(lanPhao % 2 === 0); lanPhao++; }
+    cx.clearRect(0, 0, W(), H());
     for (let i = hat.length - 1; i >= 0; i--) {
-      const h = hat[i]; h.x += h.vx; h.y += h.vy; h.vx *= 0.985; h.vy = h.vy * 0.985 + 0.045; h.song -= h.giam;
-      if (h.song <= 0) { hat.splice(i, 1); continue; }
-      cx.globalAlpha = Math.max(0, h.song); cx.fillStyle = h.mau; cx.beginPath(); cx.arc(h.x, h.y, h.r, 0, Math.PI * 2); cx.fill();
+      const p = hat[i];
+      p.vx *= 0.975; p.vy = p.vy * 0.975 + 0.16; p.dua += 0.05;
+      p.x += p.vx + Math.sin(p.dua) * 0.8; p.y += Math.min(p.vy, 4.2);
+      p.xoay += p.vxoay; p.lat += p.vlat;
+      if (p.y > H() + 30 || p.x < -60 || p.x > W() + 60) { if (p.y > H() + 30 || da > 1500) { hat.splice(i, 1); continue; } }
+      if (da > THOI_GIAN + 1800) p.song -= 0.02;
+      if (p.song <= 0) { hat.splice(i, 1); continue; }
+      const sx = Math.cos(p.lat), sang = 0.55 + 0.45 * Math.abs(Math.sin(p.lat * 1.3));     // lật mặt → lấp lánh
+      const [r, g, b] = p.m, k = c => Math.min(255, Math.round(c * sang + (sang > .92 ? 60 : 0)));
+      cx.save(); cx.globalAlpha = p.song; cx.translate(p.x, p.y); cx.rotate(p.xoay);
+      if (p.sao) {
+        cx.fillStyle = `rgb(${k(r)},${k(g)},${k(b)})`; cx.scale(Math.abs(sx) * .6 + .4, 1); cx.beginPath();
+        for (let j = 0; j < 8; j++) { const rr = j % 2 ? 2 : 6; cx.lineTo(Math.cos(j * Math.PI / 4) * rr, Math.sin(j * Math.PI / 4) * rr); }
+        cx.closePath(); cx.fill();
+      } else {
+        cx.scale(1, sx);
+        const gr = cx.createLinearGradient(-p.rong, 0, p.rong, 0);
+        gr.addColorStop(0, `rgb(${k(r * .75)},${k(g * .75)},${k(b * .75)})`); gr.addColorStop(.5, `rgb(${k(r)},${k(g)},${k(b)})`); gr.addColorStop(1, `rgb(${k(r * .8)},${k(g * .8)},${k(b * .8)})`);
+        cx.fillStyle = gr; cx.fillRect(-p.rong / 2, -p.dai / 2, p.rong, p.dai);
+      }
+      cx.restore();
     }
-    cx.globalAlpha = 1;
-    if (da < THOI_GIAN + 2500 || ten.length || hat.length) PH.raf = requestAnimationFrame(ve);
+    if (da < THOI_GIAN + 6000 && (da < THOI_GIAN || hat.length)) PH.raf = requestAnimationFrame(ve);
     else dungPhaoHoa();
   };
   PH = { raf: requestAnimationFrame(ve), coGian };
 }
 function dungPhaoHoa(){
-  if (!PH) return; cancelAnimationFrame(PH.raf); removeEventListener('resize', PH.coGian); PH = null;
+  if (!PH) return;
+  if (PH.iv) { clearInterval(PH.iv); clearTimeout(PH.tat); try { PH.ban.reset(); } catch (e) {} PH = null; return; }
+  cancelAnimationFrame(PH.raf); removeEventListener('resize', PH.coGian); PH = null;
   const cv = $('phaoHoa'), cx = cv.getContext('2d'); if (cx) { cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); }
 }
 function dangXuatUI(){
