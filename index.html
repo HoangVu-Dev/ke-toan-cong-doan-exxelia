@@ -1199,17 +1199,21 @@ function banPhaoHoa(){
   if (typeof confetti !== 'function') return banKimTuyen();
   const cv = $('phaoHoa');
   const ban = window.__banPH || (window.__banPH = confetti.create(cv, { resize: true, useWorker: false }));
-  const THOI_GIAN = 4500, het = Date.now() + THOI_GIAN, mac = { startVelocity: 30, spread: 360, ticks: 70, zIndex: 0, gravity: 0.9, scalar: 1.05 };
+  const MAU_PH = ['#ff0a54','#ff477e','#f72585','#b5179e','#7209b7','#560bad','#3a0ca3','#4361ee','#4cc9f0','#00b4d8','#06d6a0','#80ed99','#38b000','#ffd60a','#ffc300','#ff9f1c','#fb5607','#ff006e','#e9ff70','#ffffff'];
+  const THOI_GIAN = 7500, het = Date.now() + THOI_GIAN, mac = { startVelocity: 30, spread: 360, ticks: 80, zIndex: 0, gravity: 0.85, scalar: 1.1, colors: MAU_PH };
   const r = (a, b) => Math.random() * (b - a) + a;
-  ban({ particleCount: 120, spread: 100, startVelocity: 45, origin: { x: 0.5, y: 0.65 } });     // phát mở màn ở giữa
+  const tron = () => MAU_PH.slice().sort(() => Math.random() - .5).slice(0, 6);       // mỗi chùm một bộ màu khác nhau
+  ban({ particleCount: 160, spread: 110, startVelocity: 48, origin: { x: 0.5, y: 0.65 }, colors: MAU_PH });     // phát mở màn ở giữa
+  let nhip = 0;
   const iv = setInterval(() => {
     const con = het - Date.now();
     if (con <= 0) { clearInterval(iv); return; }
-    const n = 50 * (con / THOI_GIAN);
-    ban(Object.assign({}, mac, { particleCount: n, origin: { x: r(0.1, 0.3), y: Math.random() - 0.2 } }));
-    ban(Object.assign({}, mac, { particleCount: n, origin: { x: r(0.7, 0.9), y: Math.random() - 0.2 } }));
+    const n = Math.max(18, 60 * (con / THOI_GIAN));
+    ban(Object.assign({}, mac, { particleCount: n, colors: tron(), origin: { x: r(0.08, 0.32), y: Math.random() - 0.2 } }));
+    ban(Object.assign({}, mac, { particleCount: n, colors: tron(), origin: { x: r(0.68, 0.92), y: Math.random() - 0.2 } }));
+    if (++nhip % 6 === 0) ban(Object.assign({}, mac, { particleCount: 90, colors: tron(), startVelocity: 38, origin: { x: r(0.35, 0.65), y: r(0.1, 0.35) } }));   // chùm lớn ở giữa
   }, 250);
-  PH = { iv, ban, tat: setTimeout(() => dungPhaoHoa(), THOI_GIAN + 3500) };
+  PH = { iv, ban, tat: setTimeout(() => dungPhaoHoa(), THOI_GIAN + 4000) };
 }
 function banKimTuyen(){
   dungPhaoHoa();
