@@ -1203,16 +1203,26 @@ function banPhaoHoa(){
   const THOI_GIAN = 7500, het = Date.now() + THOI_GIAN, mac = { startVelocity: 30, spread: 360, ticks: 80, zIndex: 0, gravity: 0.85, scalar: 1.1, colors: MAU_PH };
   const r = (a, b) => Math.random() * (b - a) + a;
   const tron = () => MAU_PH.slice().sort(() => Math.random() - .5).slice(0, 6);       // mỗi chùm một bộ màu khác nhau
-  ban({ particleCount: 160, spread: 110, startVelocity: 48, origin: { x: 0.5, y: 0.65 }, colors: MAU_PH });     // phát mở màn ở giữa
+  // phát mở màn: một chùm lớn ở giữa + hai ống bắn chéo từ hai góc dưới
+  ban({ particleCount: 260, spread: 120, startVelocity: 52, origin: { x: 0.5, y: 0.65 }, colors: MAU_PH });
+  ban({ particleCount: 150, angle: 60, spread: 70, startVelocity: 60, origin: { x: 0, y: 0.9 }, colors: MAU_PH });
+  ban({ particleCount: 150, angle: 120, spread: 70, startVelocity: 60, origin: { x: 1, y: 0.9 }, colors: MAU_PH });
   let nhip = 0;
   const iv = setInterval(() => {
     const con = het - Date.now();
     if (con <= 0) { clearInterval(iv); return; }
-    const n = Math.max(18, 60 * (con / THOI_GIAN));
-    ban(Object.assign({}, mac, { particleCount: n, colors: tron(), origin: { x: r(0.08, 0.32), y: Math.random() - 0.2 } }));
-    ban(Object.assign({}, mac, { particleCount: n, colors: tron(), origin: { x: r(0.68, 0.92), y: Math.random() - 0.2 } }));
-    if (++nhip % 6 === 0) ban(Object.assign({}, mac, { particleCount: 90, colors: tron(), startVelocity: 38, origin: { x: r(0.35, 0.65), y: r(0.1, 0.35) } }));   // chùm lớn ở giữa
-  }, 250);
+    const n = Math.max(40, 95 * (con / THOI_GIAN));
+    // mỗi nhịp nổ 4 chùm: 2 bên trái, 2 bên phải
+    ban(Object.assign({}, mac, { particleCount: n, colors: tron(), origin: { x: r(0.05, 0.3), y: Math.random() - 0.2 } }));
+    ban(Object.assign({}, mac, { particleCount: n, colors: tron(), origin: { x: r(0.7, 0.95), y: Math.random() - 0.2 } }));
+    ban(Object.assign({}, mac, { particleCount: n * 0.7, colors: tron(), origin: { x: r(0.15, 0.4), y: r(0.15, 0.55) } }));
+    ban(Object.assign({}, mac, { particleCount: n * 0.7, colors: tron(), origin: { x: r(0.6, 0.85), y: r(0.15, 0.55) } }));
+    if (++nhip % 3 === 0) ban(Object.assign({}, mac, { particleCount: 150, colors: tron(), startVelocity: 42, origin: { x: r(0.3, 0.7), y: r(0.08, 0.35) } }));   // chùm lớn ở giữa
+    if (nhip % 8 === 0) {   // thỉnh thoảng hai ống bắn ở góc dưới
+      ban({ particleCount: 80, angle: 60, spread: 60, startVelocity: 55, origin: { x: 0, y: 0.9 }, colors: tron() });
+      ban({ particleCount: 80, angle: 120, spread: 60, startVelocity: 55, origin: { x: 1, y: 0.9 }, colors: tron() });
+    }
+  }, 220);
   PH = { iv, ban, tat: setTimeout(() => dungPhaoHoa(), THOI_GIAN + 4000) };
 }
 function banKimTuyen(){
