@@ -1971,7 +1971,7 @@ function phieuHtml(r, lien){
   const c = DB.config, thu = r.thu > 0, tien = thu ? r.thu : r.chi, chu = docSo(tien);
   const nguoi = tenKy(r.ten);
   const sign = thu
-    ? [['Chủ tịch CĐCS','(Ký, họ tên, đóng dấu)',c.CHU_TICH],['Kế toán CĐCS','(Ký, họ tên)',c.KE_TOAN],['Người nộp tiền','(Ký, họ tên)',nguoi],['Người lập phiếu','(Ký, họ tên)',c.NGUOI_LAP],['Thủ quỹ','(Ký, họ tên)',c.THU_QUY]]
+    ? [['Chủ tịch CĐCS','(Ký, họ tên, đóng dấu)',c.CHU_TICH],['Kế toán CĐCS','(Ký, họ tên)',c.KE_TOAN],['Người nộp tiền','(Ký, họ tên)',nguoi],['Người lập phiếu','(Ký, họ tên)',c.NGUOI_LAP_THU || c.CHU_TICH],['Thủ quỹ','(Ký, họ tên)',c.THU_QUY]]
     : [['Chủ tịch CĐCS','(Ký, họ tên, đóng dấu)',c.CHU_TICH],['Kế toán CĐCS','(Ký, họ tên)',c.KE_TOAN],['Thủ quỹ','(Ký, họ tên)',c.THU_QUY],['Người lập phiếu','(Ký, họ tên)',c.NGUOI_LAP],['Người nhận tiền','(Ký, họ tên)',nguoi]];
   return `<div class="phieu">
     <div class="ph-head">
@@ -2445,7 +2445,7 @@ function chonTr(tbl, key, val){
 
 /* ===================== CẤU HÌNH ===================== */
 const CFG_FIELDS = [['TEN_DON_VI','Tên đơn vị','full'],['DIA_CHI','Địa chỉ','full'],['TON_DAU','Tồn quỹ đầu sổ (VND)',''],['NGAY_TON_DAU','Ngày tồn đầu sổ',''],
-  ['CHU_TICH','Chủ tịch CĐCS',''],['KE_TOAN','Kế toán CĐCS',''],['THU_QUY','Thủ quỹ',''],['NGUOI_LAP','Người lập phiếu',''],
+  ['CHU_TICH','Chủ tịch CĐCS',''],['KE_TOAN','Kế toán CĐCS',''],['THU_QUY','Thủ quỹ',''],['NGUOI_LAP','Người lập phiếu chi & báo cáo',''],['NGUOI_LAP_THU','Người lập phiếu thu (để trống = Chủ tịch CĐCS)',''],
   ['NGUOI_NHAN_PC_BCH','Người nhận (phiếu chi phụ cấp BCH)',''],['BO_PHAN_MAC_DINH','Địa chỉ/Bộ phận mặc định',''],
   ['LINK_WEB','Link trang web (GitHub Pages) – dùng trong email; để trống nếu dùng link Apps Script','full']];
 let CF_CUR = null;
