@@ -438,7 +438,8 @@
   .ph-date{text-align:right;font-style:italic;margin-top:2mm;padding-right:6mm;font-size:12pt}
   .ph-recv{margin-top:3mm;font-size:12pt}
   .doc{font-family:"Times New Roman",Times,serif;color:#000;font-size:12.5pt}
-  .doc h2{text-align:center;margin:6mm 0 1mm;font-size:16pt}.doc .sub{text-align:center;font-style:italic;margin-bottom:4mm}
+  .doc h2{text-align:center;margin:6mm 0 1mm;font-size:16pt}.doc .doc-sub{text-align:center;font-style:italic;margin-bottom:4mm}.doc .doc-ky{text-align:center;font-weight:bold;font-size:13.5pt;margin:0 0 1mm}
+  .doc .doc-tieude,.doc .doc-tieude *{text-align:center!important}
   .doc table{border-collapse:collapse;width:100%;margin:0 auto 4mm}
   .doc td,.doc th{border:1px solid #000;padding:3px 6px;font-size:12pt;position:static;background:none;color:#000}
   .doc tr.h td{font-weight:bold}.doc tr.grp td{font-weight:bold;background:#eee}
@@ -2163,7 +2164,11 @@ function inDsPc(){
   ghiNhatKy('Phụ cấp BCH', 'In danh sách ký nhận', 'Quý ' + q + '/' + n, items.length + ' người, tổng ' + fmt(t) + 'đ');
   const html = `<div class="doc pg">
     <div><b>${esc(c.TEN_DON_VI)}</b><br><span style="font-size:11pt">${diaChiHtml('Địa chỉ: ')}</span></div>
-    <h2>DANH SÁCH CHI PHỤ CẤP CHO BCH CÔNG ĐOÀN</h2><div class="sub">Quý ${q} năm ${n}${lastPcSo?' – Kèm phiếu chi số '+esc(lastPcSo):''}</div>
+    <div class="doc-tieude" style="text-align:center;width:100%;margin:6mm 0 4mm">
+      <h2 style="text-align:center;margin:0 0 1mm">DANH SÁCH CHI PHỤ CẤP CHO BCH CÔNG ĐOÀN</h2>
+      <div class="doc-ky" style="text-align:center">QUÝ ${q} NĂM ${n}</div>
+      <div class="doc-sub" style="text-align:center;margin:0">(Từ ${['01/01','01/04','01/07','01/10'][q-1]}/${n} đến ${['31/03','30/06','30/09','31/12'][q-1]}/${n})${lastPcSo?' – Kèm phiếu chi số '+esc(lastPcSo):''}</div>
+    </div>
     <table><tr class="h"><td>Stt</td><td>Họ và tên</td><td>Chức vụ</td><td class="num">Phụ cấp/tháng</td><td class="num">Số tháng</td><td class="num">Thành tiền</td><td style="width:22%">Ký tên</td></tr>
     ${items.map((x,i)=>`<tr style="height:12mm"><td>${i+1}</td><td>${esc(x.ten)}</td><td>${esc(x.chucvu)}</td><td class="num">${fmt(x.pc)}</td><td class="num">${x.thang}</td><td class="num">${fmt(x.pc*x.thang)}</td><td></td></tr>`).join('')}
     <tr class="h"><td></td><td colspan="4">Tổng cộng</td><td class="num">${fmt(t)}</td><td></td></tr></table>
@@ -2265,7 +2270,7 @@ function xemBc(cb){
 function bcHtml(bc, forPrint){
   const c = bc.cfg;
   let h = forPrint ? `<div><b>${esc(c.TEN_DON_VI)}</b><br><span style="font-size:11pt">${diaChiHtml('Địa chỉ: ')}</span></div>` : '';
-  h += `<h2 style="text-align:center;margin:${forPrint?'6mm':'4px'} 0 2px">${esc(bc.tieuDe)}</h2><div class="sub" style="text-align:center;font-style:italic;margin-bottom:12px">Từ ngày ${fd(bc.tu)} đến ngày ${fd(bc.den)} · ${bc.soChungTu} chứng từ</div>`;
+  h += `<h2 style="text-align:center;margin:${forPrint?'6mm':'4px'} 0 2px">${esc(bc.tieuDe)}</h2><div class="doc-sub" style="text-align:center;font-style:italic;margin-bottom:12px">Từ ngày ${fd(bc.tu)} đến ngày ${fd(bc.den)} · ${bc.soChungTu} chứng từ</div>`;
   h += `<table><tr class="h"><td style="width:50px">STT</td><td>NỘI DUNG</td><td class="num n" style="width:160px">SỐ TIỀN (VND)</td></tr>
     <tr><td></td><td><b>Tồn quỹ tiền mặt đầu kỳ</b></td><td class="num n"><b>${fmt(bc.tonDau)}</b></td></tr>
     <tr class="h"><td>A</td><td>PHẦN THU</td><td class="num n">${fmt(bc.tongThu)}</td></tr>
